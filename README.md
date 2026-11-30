@@ -466,7 +466,7 @@ Aggregation always applies to the **latest version** of each matching report.
 
 This app keeps its historical session mechanism: `JWT_VALIDITY_DURATION` is 93 days (re-registered with `addConfigField` so the value survives `reload()`) and `users/Auth.ts` signs `exp = now + JWT_VALIDITY_DURATION`; there is **no absolute cap**, and the Navigation component reissues the token every 10 seconds through `POST /api/users/session`. This deviation is listed in the [session policy](https://github.com/devopsplaybook-io/common-utils/blob/main/docs/auth-session-policy.md); `Config.spec.ts` pins the literal effective values.
 
-> **Pitfall:** a subclass field override is discarded on `reload()` unless the field is also declared with `this.addConfigField({ field: "..." })`. This app tracks `@devopsplaybook.io/common-utils` `^2.12.0` and keeps re-registering the field so the value survives `reload()` at any version.
+> **Pitfall:** a subclass field override is discarded on `reload()` unless the field is also declared with `this.addConfigField({ field: "..." })`. This app tracks `@devopsplaybook.io/common-utils` `^2.13.1` and keeps re-registering the field so the value survives `reload()` at any version.
 
 ## Tests
 
