@@ -141,7 +141,7 @@ cd tests/tests-e2e && npx cypress run
 absolute cap: `src/users/Auth.ts` signs `exp = now + JWT_VALIDITY_DURATION` and
 ignores the inherited `JWT_SESSION_MAX_DURATION` field (default `2592000`).
 The value is re-registered with `addConfigField` after assignment so it
-survives `reload()` on the pinned common-utils (`^2.12.0`). Keep it in sync with the
+survives `reload()` on the pinned common-utils (`^2.13.1`). Keep it in sync with the
 [session policy](https://github.com/devopsplaybook-io/common-utils/blob/main/docs/auth-session-policy.md)
 and the literal assertions in `Config.spec.ts`.
 
