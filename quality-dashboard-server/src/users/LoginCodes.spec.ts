@@ -123,12 +123,20 @@ describe("database migration", () => {
     expect(tables).toHaveLength(1);
   });
 
-  it("records db_version 6", () => {
+  it("records db_version 7", () => {
     const [row] = SqlDbUtilsQuerySQL(
       undefined,
       "SELECT MAX(CAST(value AS INTEGER)) as version FROM metadata WHERE type='db_version'",
     );
-    expect(Number(row.version)).toBe(6);
+    expect(Number(row.version)).toBe(7);
+  });
+
+  it("creates the rotation-grace index", () => {
+    const indexes = SqlDbUtilsQuerySQL(
+      undefined,
+      "SELECT name FROM sqlite_master WHERE type='index' AND name='users_login_codes_previous_code_hash'",
+    );
+    expect(indexes).toHaveLength(1);
   });
 
   it("re-applying the migrations is a no-op", async () => {
@@ -139,7 +147,7 @@ describe("database migration", () => {
       undefined,
       "SELECT MAX(CAST(value AS INTEGER)) as version FROM metadata WHERE type='db_version'",
     );
-    expect(Number(row.version)).toBe(6);
+    expect(Number(row.version)).toBe(7);
   });
 
   it("ships the library DDL verbatim in init-0006.sql", () => {

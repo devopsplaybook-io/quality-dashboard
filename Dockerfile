@@ -1,5 +1,5 @@
 # BUILD
-FROM node:26-alpine as builder
+FROM node:26.15.0-alpine3.25 as builder
 
 WORKDIR /opt/src
 
@@ -18,7 +18,7 @@ RUN cd quality-dashboard-web && \
     npm run generate
 
 # RUN
-FROM node:26-alpine
+FROM node:26.15.0-alpine3.25
 
 RUN apk add --no-cache gzip
 
