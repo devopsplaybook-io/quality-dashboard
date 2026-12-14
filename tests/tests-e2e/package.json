@@ -11,6 +11,6 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "cypress": "^16.4.0"
+    "cypress": "^16.5.1"
   }
 }
