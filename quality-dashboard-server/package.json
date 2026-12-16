@@ -1,6 +1,6 @@
 {
   "name": "quality-dashboard-server",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "license": "MIT",
   "scripts": {
     "build": "tsc && tsc -p tsconfig.spec.json --noEmit",
@@ -10,9 +10,9 @@
     "dev": "tsx watch ./src/App.ts"
   },
   "dependencies": {
-    "@devopsplaybook.io/common-utils": "^2.18.1",
-    "@devopsplaybook.io/otel-utils": "^1.17.2",
-    "@devopsplaybook.io/otel-utils-fastify": "^1.14.2",
+    "@devopsplaybook.io/common-utils": "^2.24.0",
+    "@devopsplaybook.io/otel-utils": "^1.22.0",
+    "@devopsplaybook.io/otel-utils-fastify": "^1.15.0",
     "@fastify/cors": "^11.4.3",
     "@fastify/multipart": "^10.1.10",
     "@fastify/static": "^11.0.0",
