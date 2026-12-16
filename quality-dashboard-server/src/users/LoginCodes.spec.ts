@@ -166,7 +166,7 @@ describe("LoginCodesBuildSettings", () => {
       enabled: false,
       ttlSeconds: 300,
       rotationSeconds: 30,
-      graceSeconds: 60,
+      graceSeconds: 30,
       pollIntervalMs: 2000,
       maxAttempts: 5,
       maxPending: 100,
@@ -188,7 +188,7 @@ describe("LoginCodesBuildSettings", () => {
     expect(settings.enabled).toBe(true);
     expect(settings.ttlSeconds).toBe(30);
     expect(settings.rotationSeconds).toBe(5);
-    expect(settings.graceSeconds).toBe(600);
+    expect(settings.graceSeconds).toBe(5);
   });
 });
 
@@ -319,7 +319,7 @@ describe("login-code routes", () => {
         available: true,
         codeLength: 8,
         rotationSeconds: 30,
-        graceSeconds: 60,
+        graceSeconds: 30,
         ttlSeconds: 300,
         pollIntervalMs: 2000,
         approveRequiresPassword: false,

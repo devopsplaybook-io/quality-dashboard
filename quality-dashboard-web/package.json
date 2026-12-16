@@ -14,7 +14,8 @@
     "@vue/test-utils": "^2.6.0",
     "jsdom": "^31.3.0",
     "nuxt": "^4.7.1",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "@devopsplaybook.io/common-utils": "^2.24.0"
   },
   "dependencies": {
     "@devopsplaybook.io/common-web": "^0.19.2",
