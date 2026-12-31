@@ -7,6 +7,23 @@ import {
 
 const iso = new Date(Date.now() + 300_000).toISOString();
 
+// Shape enforced by common-web LoginCodeService.capabilities(); mirrors the
+// payload served by the common-utils login-code routes.
+function capabilities(overrides: Record<string, unknown> = {}) {
+  return {
+    enabled: true,
+    available: true,
+    approveRequiresPassword: false,
+    codeLength: 8,
+    rotationSeconds: 30,
+    graceSeconds: 30,
+    ttlSeconds: 300,
+    pollIntervalMs: 2000,
+    serverTime: iso,
+    ...overrides,
+  };
+}
+
 function noAuth() {
   return vi.spyOn(AuthService, "getAuthHeader").mockResolvedValue({});
 }
@@ -18,7 +35,7 @@ afterEach(() => {
 describe("createLoginCodeService", () => {
   it("probes the default route prefix (/api/users/login-codes) with the default timeout", async () => {
     const get = vi.fn().mockResolvedValue({
-      data: { enabled: true, available: true },
+      data: capabilities(),
     });
     const service = createLoginCodeService({ http: { get, post: vi.fn() } });
     noAuth();
@@ -96,9 +113,7 @@ describe("isLoginCodeAvailable", () => {
   it("is true when the server reports enabled and available", async () => {
     const service = createLoginCodeService({
       http: {
-        get: vi.fn().mockResolvedValue({
-          data: { enabled: true, available: true },
-        }),
+        get: vi.fn().mockResolvedValue({ data: capabilities() }),
         post: vi.fn(),
       },
     });
@@ -109,7 +124,19 @@ describe("isLoginCodeAvailable", () => {
     const service = createLoginCodeService({
       http: {
         get: vi.fn().mockResolvedValue({
-          data: { enabled: true, available: false },
+          data: capabilities({ available: false }),
+        }),
+        post: vi.fn(),
+      },
+    });
+    await expect(isLoginCodeAvailable(service)).resolves.toBe(false);
+  });
+
+  it("is false when the reported capabilities payload is malformed", async () => {
+    const service = createLoginCodeService({
+      http: {
+        get: vi.fn().mockResolvedValue({
+          data: { enabled: true, available: true },
         }),
         post: vi.fn(),
       },

@@ -12,12 +12,12 @@
   "license": "ISC",
   "dependencies": {
     "@babel/preset-env": "^8.1.5",
-    "@babel/preset-typescript": "^8.1.5",
-    "axios": "^1.22.0",
+    "@babel/preset-typescript": "^8.1.8",
+    "axios": "^1.23.0",
     "form-data": "^4.0.7",
     "jest": "^30.5.2",
     "request": "^2.88.2",
-    "@devopsplaybook.io/common-utils": "^2.24.0"
+    "@devopsplaybook.io/common-utils": "^2.25.0"
   },
   "devDependencies": {
     "@types/jest": "^30.0.0"
